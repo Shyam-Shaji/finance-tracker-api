@@ -1,0 +1,10 @@
+ndoe_modules
+.env
+dist
+
+node_modules/
+.env
+dist/
+build/
+coverage/
+.cache/

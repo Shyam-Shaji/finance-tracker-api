@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  api:
+    container_name: fintrack-api
+
+    build: 
+      context: .
+      dockerfile: dockerfile
+
+      ports:
+        - "5000:5000"
+      
+      env_file: 
+        - .env
+
+      depends_on:
+        - redis
+
+      networks:
+        - fintrack-networks
+
+      redis:
+        container_name: fintrack-redis
+
+        image: redis:7-alpine
+
+      ports:
+        - "6379:6379"
+
+      volumes:
+        - redis-data:/data
+
+      networks:
+        - fintrack-networks
+
+volumes:
+  redis-data:
+
+networks:
+  fintrack-networks:
