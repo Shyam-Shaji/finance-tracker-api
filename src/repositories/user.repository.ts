@@ -13,6 +13,10 @@ export class UserRepository {
     return User.findById(id);
   }
 
+  async findByIdAndUpdate(id: string, data: any) {
+    return User.findByIdAndUpdate(id, data, {new: true});
+  }
+
   async updatePassword(id: string, password: string) {
     return User.findByIdAndUpdate(id, {password});
   }

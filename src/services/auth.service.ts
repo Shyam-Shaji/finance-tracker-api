@@ -177,4 +177,12 @@ export  class AuthService {
         }
         return user;
     }
+
+    async updateMe(userId: string, data: any) {
+        const user = await this.userRepository.findByIdAndUpdate(userId, data);
+        if (!user) {
+            throw new ApiError(404, 'User not found');
+        }
+        return user;
+    }
 }

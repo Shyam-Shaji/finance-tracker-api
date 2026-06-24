@@ -91,6 +91,21 @@ export class AuthController {
       data: user,
     });
   }
+
+  async updateMe(req: Request, res: Response){
+    const userId = (req as any).user?.userId;
+
+    if(!userId){
+      throw new ApiError(401, 'Unauthorized');
+    }
+
+    const updateUser = await authSerivce.updateMe(userId, req.body);
+
+    res.status(200).json({
+      success: true,
+      data: updateUser,
+    });
+  }
 }
 
 // export const logout = async (req: Request, res: Response) => {};
