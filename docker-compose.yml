@@ -21,4 +21,4 @@ services:
 
 networks:
   fintrack-network:
-    driver: bridge
+    driver: bridge  

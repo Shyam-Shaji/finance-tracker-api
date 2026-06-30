@@ -1,0 +1,10 @@
+{
+    "build" : {
+        "builder" : "DOCKERFILE"
+    },
+    "deploy" : {
+        "startCommand": "node dist/server.js",
+        "healthCheckPath": "/health",
+        "healthCheckTimeout": 100
+    }
+}
