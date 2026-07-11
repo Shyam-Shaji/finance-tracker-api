@@ -1,10 +1,28 @@
-ndoe_modules
-.env
-dist
-
+# Dependency directories
 node_modules/
-.env
+
+# Production build directories
 dist/
 build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test coverage
 coverage/
+
+# OS/IDE files
+.DS_Store
+.vscode/
+.idea/
+
+# Cache directories
 .cache/
+.npm/

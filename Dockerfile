@@ -1,33 +1,34 @@
 # ------------------------
 # Build Stage
 # ------------------------
+FROM node:20-alpine AS builder
 
-    FROM node:20-alpine As builder
+WORKDIR /app
 
-    WORKDIR /app
+COPY package*.json ./
 
-    COPY package*.json ./
+RUN npm ci
 
-    RUN npm ci
+COPY . .
 
-    COPY . .
-
-    RUN npm run build
+RUN npm run build
 
 # ------------------------
 # Production Stage
 # ------------------------
+FROM node:20-alpine AS production
 
-    FROM node:20-alpine As production
+WORKDIR /app
 
-    WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=8000
 
-    COPY package*.json ./
+COPY package*.json ./
 
-    RUN npm ci --omit=dev
+RUN npm ci --omit=dev
 
-    COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/dist ./dist
 
-    EXPOSE 5000
+EXPOSE 8000
 
-    CMD ["node","dist/server.js"]
+CMD ["node", "dist/server.js"]

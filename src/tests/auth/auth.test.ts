@@ -15,6 +15,15 @@ describe("Auth", ()=> {
     });
 
     it('should login user', async()=>{
+        // Register the user first since DB is cleared after each test
+        await request(server)
+        .post('/api/v1/auth/register')
+        .send({
+            name: 'shyam',
+            email: 'shyam@gmail.com',
+            password: 'password123',
+        });
+
         const response = await request(server)
         .post('/api/v1/auth/login')
         .send({
